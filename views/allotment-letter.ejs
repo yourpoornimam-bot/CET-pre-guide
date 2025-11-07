@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KCET Allotment Letter - <%= allotment.cetNumber %></title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            padding: 40px;
+            background: #f5f5f5;
+        }
+
+        .letter-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 50px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        .letterhead {
+            text-align: center;
+            border-bottom: 3px solid #333;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .letterhead h1 {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .letterhead h2 {
+            color: #666;
+            font-size: 18px;
+            font-weight: normal;
+            margin-bottom: 10px;
+        }
+
+        .letterhead p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .ref-number {
+            text-align: right;
+            margin-bottom: 20px;
+            color: #666;
+        }
+
+        .date {
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .subject {
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-decoration: underline;
+        }
+
+        .salutation {
+            margin-bottom: 20px;
+        }
+
+        .content {
+            line-height: 1.8;
+            margin-bottom: 30px;
+            text-align: justify;
+        }
+
+        .details-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+        }
+
+        .details-table td {
+            padding: 12px;
+            border: 1px solid #333;
+        }
+
+        .details-table td:first-child {
+            font-weight: bold;
+            width: 40%;
+            background: #f9f9f9;
+        }
+
+        .instructions {
+            margin: 30px 0;
+        }
+
+        .instructions h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .instructions ol {
+            margin-left: 30px;
+            line-height: 1.8;
+        }
+
+        .instructions li {
+            margin: 10px 0;
+        }
+
+        .signature-section {
+            margin-top: 60px;
+            text-align: right;
+        }
+
+        .signature-line {
+            margin-top: 80px;
+            border-top: 1px solid #333;
+            width: 200px;
+            float: right;
+        }
+
+        .signature-text {
+            margin-top: 10px;
+            clear: both;
+        }
+
+        .footer {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 2px solid #333;
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .allotment-summary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .allotment-summary h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid rgba(255,255,255,0.3);
+            padding-bottom: 10px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .summary-item {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .summary-label {
+            font-size: 12px;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+
+        .summary-value {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        @media print {
+            .allotment-summary {
+                background: #f0f0f0 !important;
+                color: #333 !important;
+                border: 2px solid #333;
+            }
+
+            .summary-item {
+                background: white !important;
+                border: 1px solid #999;
+            }
+        }
+
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 30px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .print-button:hover {
+            background: #5568d3;
+        }
+
+        @media print {
+            body {
+                padding: 0;
+                background: white;
+            }
+
+            .letter-container {
+                box-shadow: none;
+                padding: 20px;
+            }
+
+            .print-button {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="print-button" onclick="window.print()">🖨️ Print Letter</button>
+
+    <div class="letter-container">
+        <div class="letterhead">
+            <h1>KARNATAKA EXAMINATIONS AUTHORITY</h1>
+            <h2>Government of Karnataka</h2>
+            <p>6th & 7th Floor, Devaraj Urs Bhavan, Bangalore - 560001</p>
+            <p>Website: www.kea.kar.nic.in | Email: keauthority-ka@nic.in | Phone: 080-23460460</p>
+        </div>
+
+        <div class="ref-number">
+            <strong>Ref No:</strong> KEA/KCET2025/ALLOT/<%= allotment.cetNumber %><br>
+            <strong>Date:</strong> <%= new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric' }) %>
+        </div>
+
+        <div class="salutation">
+            To,<br>
+            <strong><%= allotment.name %></strong><br>
+            CET Number: <%= allotment.cetNumber %>
+        </div>
+
+        <div class="subject">
+            <strong>Subject:</strong> Seat Allotment Letter - KCET 2025 (Round <%= allotment.round %>)
+        </div>
+
+        <div class="allotment-summary">
+            <h3>🎓 SEAT ALLOTMENT CONFIRMATION</h3>
+            <p style="font-size: 1.2em; margin: 15px 0; font-weight: normal;">
+                Dear <strong><%= allotment.name %></strong>,
+            </p>
+            <p style="font-size: 1.1em; margin: 10px 0; font-weight: normal;">
+                Heartiest Congratulations! You have been allotted a seat at
+            </p>
+            <div style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 8px; margin: 15px 0;">
+                <div style="font-size: 1.4em; font-weight: bold; margin-bottom: 5px;">
+                    <%= allotment.allottedCollege %>
+                </div>
+                <div style="font-size: 1.1em;">
+                    <%= allotment.allottedBranch %>
+                </div>
+            </div>
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <div class="summary-label">CET Number</div>
+                    <div class="summary-value"><%= allotment.cetNumber %></div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-label">KCET Rank</div>
+                    <div class="summary-value"><%= allotment.rank %></div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-label">Verified Category</div>
+                    <div class="summary-value" style="font-size: 14px;"><%= allotment.category %></div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-label">Course Type</div>
+                    <div class="summary-value"><%= allotment.courseType ? allotment.courseType.toUpperCase() : 'ENGINEERING' %></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="salutation">
+            Dear <strong><%= allotment.name %></strong>,
+        </div>
+
+        <div class="content">
+            <p>
+                <strong>Heartiest Congratulations!</strong>
+            </p>
+            <p style="margin-top: 15px;">
+                We are pleased to inform you that based on your outstanding performance in the Karnataka Common 
+                Entrance Test (KCET) 2025 and your choice preferences submitted during the counseling process, 
+                you have been successfully allotted a seat at <strong><%= allotment.allottedCollege %></strong> 
+                for the <strong><%= allotment.allottedBranch %></strong> program under Round <%= allotment.round %> 
+                of the seat allotment process.
+            </p>
+            <p style="margin-top: 15px;">
+                This is a significant achievement, and we wish you all the very best for your academic journey ahead.
+            </p>
+        </div>
+
+        <table class="details-table">
+            <tr>
+                <td>CET Number</td>
+                <td><strong style="font-size: 18px; color: #667eea;"><%= allotment.cetNumber %></strong></td>
+            </tr>
+            <tr>
+                <td>Candidate Name</td>
+                <td><strong style="font-size: 18px;"><%= allotment.name %></strong></td>
+            </tr>
+            <tr>
+                <td>KCET Rank</td>
+                <td><strong style="font-size: 18px; color: #28a745;"><%= allotment.rank %></strong></td>
+            </tr>
+            <tr>
+                <td>Verified Category</td>
+                <td><strong><%= allotment.category ? allotment.category : 'General Merit' %></strong></td>
+            </tr>
+            <tr>
+                <td>Course Type</td>
+                <td><strong style="font-size: 16px; color: #667eea;"><%= allotment.courseType ? allotment.courseType : 'Engineering' %></strong></td>
+            </tr>
+            <tr>
+                <td>Allotment Round</td>
+                <td>Round <%= allotment.round %></td>
+            </tr>
+            <tr style="background: #f0f7ff;">
+                <td style="font-size: 16px;">Allotted Institution</td>
+                <td><strong style="font-size: 18px; color: #1a5490;"><%= allotment.allottedCollege %></strong></td>
+            </tr>
+            <tr style="background: #f0f7ff;">
+                <td style="font-size: 16px;">Course/Branch</td>
+                <td><strong style="font-size: 18px; color: #1a5490;"><%= allotment.allottedBranch %></strong></td>
+            </tr>
+            <% if (allotment.cutoff) { %>
+            <tr>
+                <td>Cutoff Rank (Previous Year)</td>
+                <td><strong><%= allotment.cutoff %></strong></td>
+            </tr>
+            <% } %>
+        </table>
+
+        <div class="instructions">
+            <h3>Important Instructions:</h3>
+            <ol>
+                <li>You must report to the allotted institution within <strong>3 days</strong> from the date of 
+                    this allotment with all original documents and prescribed fees.</li>
+                
+                <li>Bring the following documents in original along with one set of photocopies:
+                    <ul>
+                        <li>KCET Admit Card and Scorecard</li>
+                        <li>This Allotment Letter</li>
+                        <li>SSLC/10th Standard Marks Card</li>
+                        <li>PUC/12th Standard Marks Card</li>
+                        <li>Transfer Certificate</li>
+                        <li>Category Certificate (if applicable)</li>
+                        <li>Income Certificate</li>
+                        <li>Domicile Certificate</li>
+                    </ul>
+                </li>
+                
+                <li>Pay the prescribed institutional fees to confirm your admission. Non-payment within the 
+                    stipulated time will result in automatic cancellation of your seat.</li>
+                
+                <li>This allotment is provisional and subject to verification of certificates. If any 
+                    discrepancy is found, the allotment will be cancelled.</li>
+                
+                <li>Failure to report to the allotted college within the deadline will result in forfeiture 
+                    of your seat and you will not be considered for subsequent rounds.</li>
+                
+                <li>For any queries or clarifications, please contact the KEA helpline at 080-23460460 or 
+                    email keauthority-ka@nic.in during office hours (10 AM - 5 PM).</li>
+            </ol>
+        </div>
+
+        <div class="content">
+            <p>
+                We wish you all the best for your academic career.
+            </p>
+        </div>
+
+        <div class="signature-section">
+            <div class="signature-line"></div>
+            <div class="signature-text">
+                <strong>Executive Director</strong><br>
+                Karnataka Examinations Authority<br>
+                Bangalore
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>This is a computer-generated document and does not require a physical signature.</p>
+            <p>For verification, please visit www.kea.kar.nic.in with Reference Number: KEA/KCET2025/ALLOT/<%= allotment.cetNumber %></p>
+        </div>
+    </div>
+</body>
+</html>

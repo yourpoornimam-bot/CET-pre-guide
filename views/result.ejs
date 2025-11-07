@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KCET Allotment Result</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .error-card {
+            background: #f8d7da;
+            border: 2px solid #f5c6cb;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .error-card h2 {
+            color: #721c24;
+            margin-bottom: 15px;
+        }
+
+        .error-card p {
+            color: #721c24;
+            font-size: 1.1em;
+            margin-bottom: 20px;
+        }
+
+        .success-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+
+        .success-banner {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .success-banner h2 {
+            color: #155724;
+            font-size: 1.5em;
+            margin-bottom: 5px;
+        }
+
+        .success-banner p {
+            color: #155724;
+        }
+
+        .detail-section {
+            margin: 25px 0;
+        }
+
+        .detail-section h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .detail-row {
+            display: flex;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #666;
+            width: 200px;
+        }
+
+        .detail-value {
+            color: #333;
+            flex: 1;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+            text-decoration: none;
+            text-align: center;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .instructions {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 20px;
+        }
+
+        .instructions h3 {
+            color: #856404;
+            margin-bottom: 15px;
+        }
+
+        .instructions ol {
+            margin-left: 20px;
+            color: #856404;
+        }
+
+        .instructions li {
+            margin: 10px 0;
+        }
+
+        @media (max-width: 768px) {
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .detail-row {
+                flex-direction: column;
+            }
+
+            .detail-label {
+                width: 100%;
+                margin-bottom: 5px;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            .action-buttons,
+            .instructions {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>KCET Seat Allotment Result</h1>
+            <p>Karnataka Common Entrance Test 2025</p>
+        </div>
+
+        <% if (error) { %>
+            <div class="error-card">
+                <h2>❌ Allotment Not Found</h2>
+                <p><%= error %></p>
+                <a href="/" class="btn btn-primary">Go Back</a>
+            </div>
+        <% } else if (allotment) { %>
+            <div class="success-card">
+                <div class="success-banner">
+                    <h2>🎉 Heartiest Congratulations!</h2>
+                    <p style="font-size: 1.2em; margin-top: 10px;">
+                        Dear <strong><%= allotment.name %></strong>, you have been successfully allotted a seat at
+                    </p>
+                    <h3 style="font-size: 1.5em; margin: 15px 0; color: #fff3cd; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">
+                        <%= allotment.allottedCollege %>
+                    </h3>
+                    <p style="font-size: 1.1em;">
+                        for <strong><%= allotment.allottedBranch %></strong>
+                    </p>
+                </div>
+
+                <div class="detail-section">
+                    <h3>Candidate Details</h3>
+                    <div class="detail-row">
+                        <div class="detail-label">CET Number:</div>
+                        <div class="detail-value"><strong><%= allotment.cetNumber %></strong></div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Name:</div>
+                        <div class="detail-value"><strong><%= allotment.name %></strong></div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">KCET Rank:</div>
+                        <div class="detail-value"><span class="highlight"><%= allotment.rank %></span></div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Verified Category:</div>
+                        <div class="detail-value"><strong><%= allotment.category %></strong></div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Course Type:</div>
+                        <div class="detail-value"><%= allotment.courseType %></div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>Allotment Details</h3>
+                    <div class="detail-row">
+                        <div class="detail-label">Round:</div>
+                        <div class="detail-value">Round <%= allotment.round %></div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Status:</div>
+                        <div class="detail-value"><span class="highlight" style="background: #d4edda; color: #155724;"><%= allotment.status %></span></div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Allotted College:</div>
+                        <div class="detail-value"><strong style="color: #667eea; font-size: 1.1em;"><%= allotment.allottedCollege %></strong></div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Branch/Course:</div>
+                        <div class="detail-value"><strong><%= allotment.allottedBranch %></strong></div>
+                    </div>
+                    <% if (allotment.cutoff) { %>
+                    <div class="detail-row">
+                        <div class="detail-label">Cutoff Rank (Last Year):</div>
+                        <div class="detail-value"><span class="highlight"><%= allotment.cutoff %></span></div>
+                    </div>
+                    <% } %>
+                </div>
+
+                <div class="action-buttons">
+                    <a href="/download-allotment/<%= allotment.cetNumber %>" target="_blank" class="btn btn-success">📄 Download Allotment Letter</a>
+                    <button onclick="window.print()" class="btn btn-primary">🖨️ Print Result</button>
+                    <a href="/" class="btn btn-secondary">🏠 Go to Home</a>
+                </div>
+            </div>
+
+            <div class="instructions">
+                <h3>⚠️ Important Instructions</h3>
+                <ol>
+                    <li><strong>Report to College:</strong> You must report to your allotted college within 3 days of this allotment with all required documents.</li>
+                    <li><strong>Fee Payment:</strong> Pay the prescribed fees within the stipulated time to confirm your admission.</li>
+                    <li><strong>Document Verification:</strong> Carry original documents along with photocopies for verification.</li>
+                    <li><strong>Deadline:</strong> Failure to report within the deadline will result in cancellation of your seat.</li>
+                    <li><strong>Contact:</strong> For any queries, contact the KEA helpline at 080-23460460 or email keauthority-ka@nic.in</li>
+                </ol>
+            </div>
+        <% } %>
+    </div>
+</body>
+</html>
